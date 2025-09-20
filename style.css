@@ -1,0 +1,737 @@
+/* リセットとベーススタイル */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ヘッダー */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.top-task {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.top-task-label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.top-task-title {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.top-task-complete {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.top-task-complete:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* タブナビゲーション */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tab-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    background: white;
+    border: 2px solid #e0e0e0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    min-width: 80px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.share-pill {
+    background: #28a745;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.tab:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+.tab.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+.export-import {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+/* インライン入力 */
+.inline-input {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    padding: 8px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#quickTaskTitle {
+    flex: 1;
+    border: none;
+    padding: 8px;
+    font-size: 14px;
+    outline: none;
+    background: transparent;
+}
+
+.btn-add {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.btn-add:hover {
+    background: #5a6fd8;
+}
+
+.input-details {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.details-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.detail-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detail-group label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #666;
+}
+
+.detail-group select,
+.detail-group input[type="date"],
+.detail-group textarea {
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 6px;
+    font-size: 12px;
+    background: white;
+}
+
+.detail-group textarea {
+    resize: vertical;
+    min-height: 40px;
+}
+
+/* タスクリスト */
+.task-list {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item:hover {
+    background: #f8f9fa;
+}
+
+.task-item.done {
+    opacity: 0.6;
+    background: #f8f9fa;
+}
+
+.task-checkbox {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.task-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.task-title {
+    font-size: 14px;
+    word-wrap: break-word;
+    flex: 1;
+}
+
+.task-badges {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.task-badge {
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.badge-priority-1 { background: #d4edda; color: #155724; }
+.badge-priority-2 { background: #fff3cd; color: #856404; }
+.badge-priority-3 { background: #f8d7da; color: #721c24; }
+
+.badge-due {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.badge-due.overdue {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.task-subtasks {
+    background: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+}
+
+.subtask-toggle {
+    padding: 4px 12px;
+    background: #f0f0f0;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    color: #666;
+    width: 100%;
+    text-align: left;
+}
+
+.subtask-toggle:hover {
+    background: #e0e0e0;
+}
+
+.subtask-list {
+    padding: 0 12px 8px;
+}
+
+.subtask {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    padding: 2px 0;
+    margin-left: 20px;
+}
+
+.subtask.done {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.subtask-checkbox {
+    width: 12px;
+    height: 12px;
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+.subtask-title {
+    flex: 1;
+}
+
+/* インライン編集 */
+.task-title-editable {
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+.task-title-editable:hover {
+    background: #f0f0f0;
+}
+
+.task-title-input {
+    width: 100%;
+    border: 2px solid #667eea;
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+/* サブタスク追加 */
+.add-subtask-link {
+    padding: 2px 8px;
+    color: #667eea;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: 20px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.add-subtask-link:hover {
+    background: #f0f0f0;
+    color: #5a6fd8;
+}
+
+.add-subtask {
+    padding: 4px 12px;
+    background: #f8f9fa;
+    border: 1px dashed #ccc;
+    border-radius: 3px;
+    margin: 4px 0;
+    cursor: pointer;
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+    transition: all 0.2s;
+    margin-left: 20px;
+}
+
+.add-subtask:hover {
+    background: #e9ecef;
+    border-color: #999;
+}
+
+.add-subtask-input {
+    padding: 4px 8px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    margin: 4px 0;
+    margin-left: 20px;
+}
+
+.add-subtask-input input,
+.add-subtask-input textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 4px;
+    font-size: 12px;
+    min-height: 20px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* スクリーンリーダー用 */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Undoボタン */
+.undo-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #667eea;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: all 0.2s;
+}
+
+.undo-btn:hover {
+    background: #5a6fd8;
+    transform: scale(1.05);
+}
+
+.undo-btn:active {
+    transform: scale(0.95);
+}
+
+/* トースト */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    z-index: 1001;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* モバイル最適化 */
+@media (max-width: 640px) {
+    .container {
+        padding: 0 12px;
+    }
+    
+    /* ヘッダー凝縮 */
+    .header {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .top-task {
+        font-size: 14px;
+    }
+    
+    .top-task-label {
+        font-size: 12px;
+    }
+    
+    .top-task-title {
+        font-size: 14px;
+    }
+    
+    /* タブバー横スクロール */
+    .tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding-bottom: 4px;
+    }
+    
+    .tab {
+        min-width: 80px;
+        flex-shrink: 0;
+    }
+    
+    /* 入力行をstickyに */
+    .inline-input {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: white;
+        border-bottom: 2px solid #e0e0e0;
+        margin-bottom: 8px;
+    }
+    
+    /* タップ領域拡大 */
+    .task-item {
+        min-height: 44px;
+        padding: 12px;
+    }
+    
+    .task-checkbox {
+        width: 20px;
+        height: 20px;
+        margin-right: 12px;
+    }
+    
+    .subtask-checkbox {
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+    }
+    
+    /* 詳細UIをアイコン化 */
+    .task-badges {
+        gap: 2px;
+    }
+    
+    .task-badge {
+        font-size: 9px;
+        padding: 1px 4px;
+    }
+    
+    /* サブタスク表示制限 */
+    .subtask-list {
+        max-height: 120px;
+        overflow: hidden;
+    }
+    
+    .subtask:nth-child(n+4) {
+        display: none;
+    }
+    
+    .subtask-more {
+        display: block;
+        padding: 4px 8px;
+        background: #f0f0f0;
+        border-radius: 3px;
+        font-size: 10px;
+        color: #666;
+        text-align: center;
+        margin-top: 4px;
+        cursor: pointer;
+    }
+    
+    /* Undoボタン調整 */
+    .undo-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+}
+
+/* 完了済みセクション */
+.completed-section {
+    margin-top: 20px;
+    border-top: 2px solid #e0e0e0;
+    padding-top: 12px;
+}
+
+.completed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.completed-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666;
+}
+
+.completed-toggle {
+    background: none;
+    border: none;
+    color: #667eea;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.completed-toggle:hover {
+    background: #e9ecef;
+}
+
+.completed-list {
+    display: none;
+}
+
+.completed-list.show {
+    display: block;
+}
+
+.completed-task {
+    opacity: 0.6;
+    background: #f8f9fa;
+    border-left: 3px solid #28a745;
+}
+
+/* レスポンシブデザイン */
+@media (min-width: 768px) {
+    .container {
+        padding: 0 24px;
+    }
+    
+    .tabs {
+        justify-content: flex-start;
+    }
+    
+    .export-import {
+        margin-left: auto;
+    }
+    
+    .input-options {
+        gap: 8px;
+    }
+    
+    .input-options select,
+    .input-options input[type="date"] {
+        font-size: 13px;
+        padding: 6px 8px;
+    }
+    
+    .btn-add {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        max-width: 800px;
+    }
+    
+    .task-item {
+        padding: 10px 16px;
+    }
+    
+    .task-title {
+        font-size: 15px;
+    }
+}
+
+/* アクセシビリティ */
+.tab:focus,
+.btn-primary:focus,
+.btn-secondary:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.task-checkbox:focus,
+.subtask-checkbox:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 1px;
+}
+
+/* アニメーション */
+.task-card {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 空状態 */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.empty-state-text {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.empty-state-subtext {
+    font-size: 14px;
+    color: #adb5bd;
+}

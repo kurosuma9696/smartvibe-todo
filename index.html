@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartVibeTodo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- ヘッダー -->
+    <header class="header">
+      <div class="top-task" id="topTask">
+        <span class="top-task-label">いまやる1つ：</span>
+        <span class="top-task-title" id="topTaskTitle">タスクを追加してください</span>
+        <button class="top-task-complete" id="topTaskComplete" style="display: none;">[完了]</button>
+      </div>
+    </header>
+
+    <!-- タブナビゲーション -->
+    <nav class="tabs" role="tablist">
+      <div class="tab-group">
+        <button class="tab active" data-tab="shopping" role="tab" aria-selected="true">
+          shopping
+          <span class="share-pill" id="shoppingSharePill" style="display: none;">共有中</span>
+        </button>
+        <button class="tab" data-tab="work" role="tab" aria-selected="false">
+          work
+          <span class="share-pill" id="workSharePill" style="display: none;">共有中</span>
+        </button>
+        <button class="tab" data-tab="thisWeek" role="tab" aria-selected="false">
+          thisWeek
+          <span class="share-pill" id="thisWeekSharePill" style="display: none;">共有中</span>
+        </button>
+        <button class="tab" data-tab="thisMonth" role="tab" aria-selected="false">
+          thisMonth
+          <span class="share-pill" id="thisMonthSharePill" style="display: none;">共有中</span>
+        </button>
+      </div>
+      <div class="export-import">
+        <button id="shareBtn" class="btn-primary">Share</button>
+        <button id="exportBtn" class="btn-secondary">Export</button>
+        <button id="importBtn" class="btn-secondary">Import</button>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+      </div>
+    </nav>
+
+    <!-- インライン入力エリア -->
+    <div class="inline-input" id="inlineInput" style="display: none;">
+      <div class="input-row">
+        <input type="text" id="quickTaskTitle" placeholder="新しいタスクを入力..." autocomplete="off">
+        <button type="button" id="quickTaskAdd" class="btn-add">追加</button>
+      </div>
+      <div class="input-details" id="quickTaskDetails" style="display: none;">
+        <div class="details-row">
+          <div class="detail-group">
+            <label for="quickTaskPriority">優先度</label>
+            <select id="quickTaskPriority">
+              <option value="">（なし）</option>
+              <option value="1">1 (低)</option>
+              <option value="2">2 (中)</option>
+              <option value="3">3 (高)</option>
+            </select>
+          </div>
+          <div class="detail-group">
+            <label for="quickTaskDue">期限</label>
+            <input type="date" id="quickTaskDue">
+          </div>
+        </div>
+        <div class="detail-group">
+          <label for="quickTaskSubtasksText">サブタスク (改行区切り)</label>
+          <textarea id="quickTaskSubtasksText" placeholder="サブタスク1&#10;サブタスク2" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- タスクリスト -->
+    <main class="task-list" id="taskList" role="main">
+      <!-- タスクがここに動的に追加される -->
+    </main>
+  </div>
+
+  <!-- Undoボタン -->
+  <button id="undoBtn" class="undo-btn" style="display: none;" aria-label="直前の操作を元に戻す">
+    <span>↶</span>
+  </button>
+
+  <!-- A11y用のアナウンス -->
+  <div id="announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+  <div id="toast" aria-live="assertive" aria-atomic="true" class="toast"></div>
+
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Supabase設定 (config.js → app.js の順番が大事) -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
